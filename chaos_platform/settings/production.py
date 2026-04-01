@@ -15,10 +15,10 @@ SECRET_KEY = require_env("DJANGO_SECRET_KEY")
 USE_X_FORWARDED_HOST = True
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
-# Harden cookies when served over HTTPS behind TLS terminator.
-SESSION_COOKIE_SECURE = True
-CSRF_COOKIE_SECURE = True
+# Opt-in when TLS terminates in front of nginx / the app.
+if os.environ.get("DJANGO_USE_TLS", "").lower() in ("1", "true", "yes"):
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
 
-# Optional: enable when TLS is enforced at the edge.
 if os.environ.get("DJANGO_SECURE_SSL_REDIRECT", "").lower() in ("1", "true", "yes"):
     SECURE_SSL_REDIRECT = True

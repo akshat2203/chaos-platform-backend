@@ -90,6 +90,8 @@ docker compose -f docker-compose.dev.yml up --build
 | `DATABASE_URL` | Postgres URL; if unset, SQLite `db.sqlite3` is used (e.g. `postgres://user:pass@db:5432/chaos`) |
 | `CHAOS_JSON_LOG_PATH` | Optional path for JSON Lines test logs |
 | `CHAOS_MIDDLEWARE_ENABLED` | `true`/`false` — master switch for chaos middleware |
+| `DJANGO_USE_TLS` | Set to `true` when HTTPS is used (enables secure session/CSRF cookies) |
+| `DJANGO_SECURE_SSL_REDIRECT` | Set to `true` to redirect HTTP→HTTPS (when terminating TLS at proxy) |
 | `POSTGRES_*` | Used by `docker-compose.yml` for the database service |
 
 ## API (summary)
